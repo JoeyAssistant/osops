@@ -1,6 +1,9 @@
 # API keys and secrets
 claude/api-keys
 
+# Claude Code local config
+.claude/
+
 # Editor
 *.swp
 *.swo
