@@ -30,12 +30,9 @@ if [ ! -f "$TMUX_CONF_SOURCE" ]; then
     exit 1
 fi
 
-# 复制配置文件
-echo "正在复制配置文件..."
-cp "$TMUX_CONF_SOURCE" "$TMUX_CONF_TARGET"
-
-# 设置权限
-chmod 644 "$TMUX_CONF_TARGET"
+# 创建软链接（源文件更新时自动生效）
+echo "正在创建软链接..."
+ln -sf "$TMUX_CONF_SOURCE" "$TMUX_CONF_TARGET"
 
 # 重新加载配置
 echo "重新加载 tmux 配置..."
